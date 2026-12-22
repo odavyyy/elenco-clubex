@@ -83,7 +83,7 @@ svg .spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.9s 
 <header>
   <span class="kicker">@os_bacanos67 · TEMPORADA 1</span>
   <h1>O elenco dos <span>Portões do Clubex</span></h1>
-  <p class="lead">13 personagens desenhados até agora, na mesma escala em que vão aparecer nos vídeos. Quase todos estão em traço chapado com contorno ameixa, no estilo dos bonecos 2D do /desenho-animado; o Passarex usa a arte oficial, pixelada.</p>
+  <p class="lead">13 personagens desenhados até agora, na mesma escala em que vão aparecer nos vídeos. Quase todos estão em traço chapado com contorno ameixa, no estilo dos bonecos 2D do /desenho-animado; o Passarex e o El Rosengo usam a arte oficial, pixelada.</p>
 </header>
 
 <div class="strip-wrap">
@@ -103,7 +103,7 @@ svg .spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.9s 
   <div class="ler">
     <p><b>A peça que identifica.</b> Mesmo pequeno na tela, cada personagem é reconhecido por uma silhueta: a cartola alta do Homem-Distinto, a mini cartola torta dos Acerolitos, o boné caramelo do Rosengo, as orelhas do Orelha que arrastam no chão, o nariz gigante das Uper Fléguis, a toga do Bicho e as duas esferas do Pássaro.</p>
     <p><b>O objeto que conta a história.</b> As Uper Fléguis andam sempre com o par de tênis sagrados nas mãos, porque ninguém ousa tocar neles. A corrente de ouro é do Douradex, a pilha de autos é do Bicho e as esferas roxas são do Pássaro. Quando o objeto aparece sozinho na cena, o público já sabe de quem se trata.</p>
-    <p><b>Cor e postura.</b> O amarelo é da família Acerolito: o Homem-Distinto se separa dos outros pelo casaco branco e pela capa vermelha. O dourado é só do Douradex, que brilha. O Passarex é o único castanho de penas e pixelado, e o único que nunca muda de expressão. A Ratabrumga anda baixa e tem um olho que brilha no escuro.</p>
+    <p><b>Cor e postura.</b> O amarelo é da família Acerolito: o Homem-Distinto se separa dos outros pelo casaco branco e pela capa vermelha. O dourado é só do Douradex, que brilha. O Passarex é o único castanho de penas, e o único que nunca muda de expressão. A Ratabrumga anda baixa e tem um olho que brilha no escuro.</p>
   </div>
 
   <h2>Ainda falta desenhar</h2>
@@ -227,26 +227,12 @@ function passaroEsferas(){
   b+=S('M-40,-60 L-36,-46 M-32,-60 L-32,-46 M-24,-60 L-28,-46',5,BK)+S('M40,-60 L36,-46 M32,-60 L32,-46 M24,-60 L28,-46',5,BK);
   return body(b,{sh:62,mode:'float'});
 }
-// Traçado sobre o sprite do El Rosengo (70×194 px, de frente, focinho de porco, sem camisa, calça verde larga, tênis azul-escuro e boné caramelo de aba virada).
-// As coordenadas são as do sprite; o grupo de fora põe na escala do elenco, com a sola em y = 0.
+// Sprites oficiais do El Rosengo (70x194 px, ampliados 8x em img/): o sem boné é a base e o boné é uma peça solta por cima, que ele levanta de vez em quando.
 function rosengo(semBone){
-  const PK='#FF81E2',PS='#EA68CC',GR='#7FFB03',GS='#60BF01',OR='#E4A53B',BR='#D5922E',TN='#141A34',w=2.9;let b='';
-  const M=(f,s,c)=>P(f,c,0)+S(s||f,w);   // preenche e contorna só a borda de fora, pra não riscar o ombro nem o pescoço
-  b+=P('M9,191 C8,187 13,183.5 19,183.5 L33,183.5 L34,190 C34,193 32,193.5 29,193.5 L12,193.5 Z',TN,w)+P('M36,193.5 L36,185 C45,186 52,185 59,183 C65,185 66,193.5 62,193.5 Z',TN,w);
-  b+=S('M59,186.5 L62,188.5',2,'#7F7F90');
-  b+=P('M22,127 L40,127 L36.5,155 C34,165 33.5,175 33,184 L13,184 C15,165 17.5,145 22,127 Z',GS,w)+P('M33,127 L46.5,127 C51.5,145 56,165 59,183 C51,186 43,186 36,184 C34,175 34,165 37,155 Z',GR,w);
-  b+=S('M29,146 L37,155 L43,147 L41,139 M43,147 L46,142 M44,164 L39.5,170 L50,173 M22,168 L29,165.5 M49,180.5 L57,181.5',1.6);
-  b+=M('M24,58 C14,64 11,74 14,86 C17,102 19.5,114 22.5,127 L46.5,127 C49,112 51,98 54,88 C58,76 53,68 47,61 Z','M14,86 C17,102 19.5,114 22.5,127 L46.5,127 C49,112 51,98 54,88 C57,79 55,71 47,63',PK);
-  b+=G(M('M24,59 C12,65 6,80 3,98 C1.5,112 1.5,122 1.5,130 C2,137 6,138.5 11,138.5 C17,138 20,133 19.5,126 C19,110 17.5,96 15,84 Z','M24,59 C12,65 6,80 3,98 C1.5,112 1.5,122 1.5,130 C2,137 6,138.5 11,138.5 C17,138 20,133 19.5,126 C19,110 17.5,96 15,84',PS)+S('M8,133.5 L8,137.5 M13,133.5 L13,137.5',1.6),rot([0,3,0,-2,0],20,70,3.2));
-  let h=M('M24,63 L24,24 C27,10 51,9 55,26 L55,46 L47,64 Z','M24,59 L24,24 C27,10 51,9 55,26 L55,42',PK);
-  h+=P('M25.4,57 L25.4,26 L30,26 C30,36 33,40 37,42 C36,48 33,54 34,58 Z',PS,0);
-  const olhos=(c,s)=>`<rect x="${36-s}" y="${32-s}" width="${3+2*s}" height="${5+2*s}" fill="${c}"/><rect x="${46-s}" y="${32-s}" width="${3+2*s}" height="${5+2*s}" fill="${c}"/>`;
-  h+=olhos(O,0)+blink(olhos(PK,.8),3.5,.9);
-  h+=G(P('M35,51 C35,45 39,41 46,41 C53,41 58,43 58,48.5 C58,54 51,60 45,60 C39,60 35,56 35,51 Z',PK,w)+S('M39,41.5 C43,38 51,38 54.5,41.5',1.8)+S('M44.5,46 L44.5,51.5 M51.5,46 L51.5,51.5',1.8),rot([0,0,4,-4,3,0,0],46,51,2.6,'0;.6;.66;.72;.78;.84;1'));
-  if(semBone===true)h+=S('M31,14 L29.5,9.5 M39,12 L39.5,7.5 M46.5,13.5 L48,9',1.8,PS);   // sem o boné (ele emprestou), só os três fiapos
-  else h+=G(P('M21,20.5 C20,12 28,3.5 40,2 C50,2.5 55,8 56.5,14 L55,28 C45,24.5 33,24.5 21,20.5 Z',BR,w)+P('M50.5,14.5 C60,11 68,18 69,25 C68,31 64,31.5 60,29.5 C53,27 46,25 38,24.3 C42,19.5 46,16.5 50.5,14.5 Z',OR,w)+S('M30.5,19.5 C35,15 41,13.5 47.5,13.8',1.8)+C(40,1.6,1.4,BR,1.4),rot([0,0,0,-9,5,-2,0,0],38,20,4.2,'0;.5;.55;.6;.64;.7;.76;1'));
-  b+=G(h,rot([0,0,-3,-3,0],36,60,4.2,'0;.45;.55;.7;1'));
-  b+=G(M('M46,63 C56,69 61,78 62,88 C64,102 64.5,116 64,125 C64,134 62,138 57,138 C52,138 50,133 50,126 C50,112 52,98 52.5,84 Z','M47,63 C56,69 61,78 62,88 C64,102 64.5,116 64,125 C64,134 62,138 57,138 C52,138 50,133 50,126 C50,112 52,98 52.5,84',PK)+S('M54.5,134 L54.5,137 M59.5,134 L59.5,137',1.6),rot([0,0,8,-164,-152,-158,-158,-158,0],53,74,4.2,'0;.3;.36;.5;.55;.6;.66;.8;1'));
+  const I=n=>`<image href="img/rosengo-${n}.png" width="70" height="194"/>`;
+  const olho=x=>`<rect x="${x}" y="32" width="3" height="5" fill="#FF81E2"/><rect x="${x}" y="35" width="3" height="1" fill="#000"/>`;
+  let b=I('sem-bone')+blink(olho(36)+olho(46),3.5,.9);
+  if(semBone!==true)b+=G(G(I('bone'),rot([0,0,-9,-9,4,0,0],24,20,5.2,'0;.5;.58;.72;.8;.86;1')),tr('0 0;0 0;-2 -17;-2 -17;0 1;0 0;0 0',5.2,'0;.5;.58;.72;.8;.86;1'));
   return body(`<g transform="translate(-70 -400) scale(2.06)">${b}</g>`,{sh:62});
 }
 function ratabrumga(){
@@ -418,11 +404,11 @@ const D={
   peca:'Corrente de ouro, óculos retangulares e careca reluzente',carrega:'Corrente de ouro',bordao:'"É por ali, confia!"',
   trejeito:'Aponta o caminho e olha para onde aponta',repouso:'Peito estufado, mãos ao lado',fala:'Confiante, sem dúvida nenhuma',
   cores:[['#E7B52C','pele'],['#D9A21E','moletom'],['#FFD75E','corrente'],['#2B2420','óculos']],ref:'Referência: edit dourado enviado'},
- er:{g:'mit',nome:'El Rosengo',selo:'Ep 5',fn:rosengo,vb:'-180 -460 360 480',
+ er:{g:'mit',nome:'El Rosengo',estilo:'sprite oficial pixelado, de frente (img/); não redesenhar',selo:'Ep 5',fn:rosengo,vb:'-180 -460 360 480',
   papel:'Ser rosado do matagalé; épico e filosófico ao mesmo tempo.',
   peca:'Boné caramelo',carrega:'O boné (que a Ratabrumga rouba)',bordao:'"EL ROSENGO!"',
-  trejeito:'Ajeita o boné e mexe o focinho',repouso:'Corpo ereto, olhar para o horizonte',fala:'Teatral, com eco',
-  cores:[['#FF81E2','corpo'],['#7FFB03','calça'],['#D5922E','boné'],['#E4A53B','aba'],['#141A34','tênis']],ref:'Personagem de Gustavo. Referência: sprite do El Rosengo (com e sem boné)'},
+  trejeito:'Levanta o boné, mostra os três fiapos e ajeita de volta',repouso:'Corpo ereto, olhar para o horizonte',fala:'Teatral, com eco',
+  cores:[['#FF81E2','corpo'],['#7FFB03','calça'],['#D5922E','boné'],['#E4A53B','aba'],['#141A34','tênis']],ref:'Personagem de Gustavo. Arte: sprites oficiais do El Rosengo (com e sem boné)'},
  co:{g:'mit',nome:'Cachorro Orelha',selo:'Ep 6',fn:orelha,vb:'-180 -240 360 260',
   papel:'Escuta tudo, até pensamento. Foi trancado numa ilha e resgatado pelos Acerolitos.',
   peca:'Orelhas gigantes que encostam no chão',carrega:'—',bordao:'"Au."',
