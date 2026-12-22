@@ -94,21 +94,21 @@ svg .spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.9s 
 <main>
   <h2>Episódio 1 <small>quem aparece primeiro</small></h2>
   <div class="grid" id="g-ep1"></div>
-  <h2>Os míticos <small>entram do Ep 3 ao Ep 7</small></h2>
+  <h2>Os míticos <small>entram do Ep 3 ao Ep 8</small></h2>
   <div class="grid" id="g-miticos"></div>
   <h2>Ameaças <small>vilões da temporada</small></h2>
   <div class="grid" id="g-ameacas"></div>
 
   <h2>Como ler cada um de longe</h2>
   <div class="ler">
-    <p><b>A peça que identifica.</b> Mesmo pequeno na tela, cada personagem é reconhecido por uma silhueta: a cartola alta do Homem-Distinto, a mini cartola torta dos Acerolitos, o boné laranja do Rosengo, as orelhas do Orelha que arrastam no chão, o nariz gigante das Uper Fléguis, a toga do Bicho e as duas esferas do Pássaro.</p>
+    <p><b>A peça que identifica.</b> Mesmo pequeno na tela, cada personagem é reconhecido por uma silhueta: a cartola alta do Homem-Distinto, a mini cartola torta dos Acerolitos, o boné caramelo do Rosengo, as orelhas do Orelha que arrastam no chão, o nariz gigante das Uper Fléguis, a toga do Bicho e as duas esferas do Pássaro.</p>
     <p><b>O objeto que conta a história.</b> As Uper Fléguis andam sempre com o par de tênis sagrados nas mãos, porque ninguém ousa tocar neles. A corrente de ouro é do Douradex, a pilha de autos é do Bicho e as esferas roxas são do Pássaro. Quando o objeto aparece sozinho na cena, o público já sabe de quem se trata.</p>
     <p><b>Cor e postura.</b> O amarelo é da família Acerolito: o Homem-Distinto se separa dos outros pelo casaco branco e pela capa vermelha. O dourado é só do Douradex, que brilha. O Passarex é o único quase todo preto e o único que nunca muda de expressão. A Ratabrumga anda baixa e tem um olho que brilha no escuro.</p>
   </div>
 
   <h2>Ainda falta desenhar</h2>
   <div class="pend">
-    <div><b>Marcão da Calçaria</b>Dono das Uper Fléguis; ainda não tenho referência visual.</div>
+    <div><b>Marcão da Calçaria</b>Dono dos tênis sagrados que as Uper Fléguis guardam; ainda não tenho referência visual.</div>
     <div><b>Oliver Tree</b>Vai aparecer só como silhueta.</div>
   </div>
 </main>
@@ -240,22 +240,27 @@ function passaroEsferas(){
   b+=S('M-40,-60 L-36,-46 M-32,-60 L-32,-46 M-24,-60 L-28,-46',5,BK)+S('M40,-60 L36,-46 M32,-60 L32,-46 M24,-60 L28,-46',5,BK);
   return body(b,{sh:62,mode:'float'});
 }
-function rosengo(){
-  const PK='#F06BC8',GR='#6BD93A',OR='#E0782E',BR='#8A4A20';let b='';
-  b+=P('M-40,-124 L-6,-124 L-4,-8 L-46,-8 Z',GR)+P('M2,-124 L38,-124 L42,-8 L4,-8 Z',GR);
-  b+=S('M-24,-110 L-24,-20 M20,-110 L22,-20',3,'#3E9A1E');
-  b+=G(L(-38,-250,-58,-150,14,PK)+C(-60,-142,10,PK,5),rot([0,4,0,-3,0],-38,-250,3.2));
-  b+=P('M-50,-120 L-50,-268 C-50,-326 -30,-352 -4,-360 L30,-340 C40,-310 46,-290 46,-262 L46,-120 Z',PK);
-  let h=E(22,-332,42,38,PK);
-  h+=G(E(70,-322,26,22,PK)+S('M64,-330 L64,-316 M78,-330 L78,-316',4),rot([0,0,5,-5,4,0,0],70,-322,2.6,'0;.6;.66;.72;.78;.84;1'));
-  h+=`<rect x="6" y="-352" width="9" height="13" fill="${O}"/>`;
-  h+=blink(`<rect x="3" y="-355" width="15" height="19" fill="${PK}"/>`,3.5,0.9);
-  h+=S('M30,-298 L56,-294',4);
-  const kt='0;.5;.55;.6;.64;.7;.76;1';
-  h+=G(P('M-16,-358 C-14,-402 48,-408 56,-364 Z',OR)+P('M44,-382 C66,-402 88,-390 76,-370 C66,-368 56,-370 50,-368 Z',BR,5)+C(18,-396,5,BR,3),rot([0,0,0,-12,7,-3,0,0],20,-370,4.2,kt));
-  b+=G(h,rot([0,0,-4,-4,0],10,-300,4.2,'0;.45;.55;.7;1'));
-  b+=G(L(34,-250,52,-160,14,PK)+C(54,-152,10,PK,5),rot([0,0,10,-166,-152,-160,-160,-160,0],34,-250,4.2,'0;.3;.36;.5;.55;.6;.66;.8;1'));
-  return body(b,{sh:62});
+// Traçado sobre o sprite do El Rosengo (70×194 px, de frente, focinho de porco, sem camisa, calça verde larga, tênis azul-escuro e boné caramelo de aba virada).
+// As coordenadas são as do sprite; o grupo de fora põe na escala do elenco, com a sola em y = 0.
+function rosengo(semBone){
+  const PK='#FF81E2',PS='#EA68CC',GR='#7FFB03',GS='#60BF01',OR='#E4A53B',BR='#D5922E',TN='#141A34',w=2.9;let b='';
+  const M=(f,s,c)=>P(f,c,0)+S(s||f,w);   // preenche e contorna só a borda de fora, pra não riscar o ombro nem o pescoço
+  b+=P('M9,191 C8,187 13,183.5 19,183.5 L33,183.5 L34,190 C34,193 32,193.5 29,193.5 L12,193.5 Z',TN,w)+P('M36,193.5 L36,185 C45,186 52,185 59,183 C65,185 66,193.5 62,193.5 Z',TN,w);
+  b+=S('M59,186.5 L62,188.5',2,'#7F7F90');
+  b+=P('M22,127 L40,127 L36.5,155 C34,165 33.5,175 33,184 L13,184 C15,165 17.5,145 22,127 Z',GS,w)+P('M33,127 L46.5,127 C51.5,145 56,165 59,183 C51,186 43,186 36,184 C34,175 34,165 37,155 Z',GR,w);
+  b+=S('M29,146 L37,155 L43,147 L41,139 M43,147 L46,142 M44,164 L39.5,170 L50,173 M22,168 L29,165.5 M49,180.5 L57,181.5',1.6);
+  b+=M('M24,58 C14,64 11,74 14,86 C17,102 19.5,114 22.5,127 L46.5,127 C49,112 51,98 54,88 C58,76 53,68 47,61 Z','M14,86 C17,102 19.5,114 22.5,127 L46.5,127 C49,112 51,98 54,88 C57,79 55,71 47,63',PK);
+  b+=G(M('M24,59 C12,65 6,80 3,98 C1.5,112 1.5,122 1.5,130 C2,137 6,138.5 11,138.5 C17,138 20,133 19.5,126 C19,110 17.5,96 15,84 Z','M24,59 C12,65 6,80 3,98 C1.5,112 1.5,122 1.5,130 C2,137 6,138.5 11,138.5 C17,138 20,133 19.5,126 C19,110 17.5,96 15,84',PS)+S('M8,133.5 L8,137.5 M13,133.5 L13,137.5',1.6),rot([0,3,0,-2,0],20,70,3.2));
+  let h=M('M24,63 L24,24 C27,10 51,9 55,26 L55,46 L47,64 Z','M24,59 L24,24 C27,10 51,9 55,26 L55,42',PK);
+  h+=P('M25.4,57 L25.4,26 L30,26 C30,36 33,40 37,42 C36,48 33,54 34,58 Z',PS,0);
+  const olhos=(c,s)=>`<rect x="${36-s}" y="${32-s}" width="${3+2*s}" height="${5+2*s}" fill="${c}"/><rect x="${46-s}" y="${32-s}" width="${3+2*s}" height="${5+2*s}" fill="${c}"/>`;
+  h+=olhos(O,0)+blink(olhos(PK,.8),3.5,.9);
+  h+=G(P('M35,51 C35,45 39,41 46,41 C53,41 58,43 58,48.5 C58,54 51,60 45,60 C39,60 35,56 35,51 Z',PK,w)+S('M39,41.5 C43,38 51,38 54.5,41.5',1.8)+S('M44.5,46 L44.5,51.5 M51.5,46 L51.5,51.5',1.8),rot([0,0,4,-4,3,0,0],46,51,2.6,'0;.6;.66;.72;.78;.84;1'));
+  if(semBone===true)h+=S('M31,14 L29.5,9.5 M39,12 L39.5,7.5 M46.5,13.5 L48,9',1.8,PS);   // sem o boné (ele emprestou), só os três fiapos
+  else h+=G(P('M21,20.5 C20,12 28,3.5 40,2 C50,2.5 55,8 56.5,14 L55,28 C45,24.5 33,24.5 21,20.5 Z',BR,w)+P('M50.5,14.5 C60,11 68,18 69,25 C68,31 64,31.5 60,29.5 C53,27 46,25 38,24.3 C42,19.5 46,16.5 50.5,14.5 Z',OR,w)+S('M30.5,19.5 C35,15 41,13.5 47.5,13.8',1.8)+C(40,1.6,1.4,BR,1.4),rot([0,0,0,-9,5,-2,0,0],38,20,4.2,'0;.5;.55;.6;.64;.7;.76;1'));
+  b+=G(h,rot([0,0,-3,-3,0],36,60,4.2,'0;.45;.55;.7;1'));
+  b+=G(M('M46,63 C56,69 61,78 62,88 C64,102 64.5,116 64,125 C64,134 62,138 57,138 C52,138 50,133 50,126 C50,112 52,98 52.5,84 Z','M47,63 C56,69 61,78 62,88 C64,102 64.5,116 64,125 C64,134 62,138 57,138 C52,138 50,133 50,126 C50,112 52,98 52.5,84',PK)+S('M54.5,134 L54.5,137 M59.5,134 L59.5,137',1.6),rot([0,0,8,-164,-152,-158,-158,-158,0],53,74,4.2,'0;.3;.36;.5;.55;.6;.66;.8;1'));
+  return body(`<g transform="translate(-70 -400) scale(2.06)">${b}</g>`,{sh:62});
 }
 function ratabrumga(){
   const Gr='#4E4A4C',GL='#6E6866',PK='#C98A8E';let b='';
@@ -413,9 +418,9 @@ const D={
   cores:[['#F2C230','pele'],['#EEE8DC','casaco'],['#8E1C22','capa/gola'],['#17151C','cartola']],ref:'Referência: arte do @os_bacanos67'},
  ace:{g:'ep1',nome:'Acerolitos',selo:'Ep 1 · Coro',fn:acerolito,vb:'-120 -270 240 290',
   papel:'O povo de Acerolândia. Aparecem em grupo e se ajoelham quando o Homem-Distinto passa.',
-  peca:'Mini cartola torta e bico laranja',carrega:'—',bordao:'"Que isso?"',
+  peca:'Mini cartola torta e mão laranja',carrega:'—',bordao:'"Que isso?"',
   trejeito:'Pulinhos com a cartola balançando',repouso:'Olhando para cima, curiosos',fala:'Agudos e rápidos, sempre em grupo',
-  cores:[['#F2C230','pele'],['#F28C1E','bico'],['#17151C','cartola'],['#FFFFFF','olhos']],ref:'Referência: desenho dos Bacanos. Obs.: a lore escrita diz que são vermelhos.'},
+  cores:[['#F2C230','pele'],['#F28C1E','mão'],['#17151C','cartola'],['#FFFFFF','olhos']],ref:'Referência: desenho dos Bacanos.'},
  pe:{g:'mit',nome:'Pássaro das Esferas',selo:'Ep 3',fn:passaroEsferas,vb:'-190 -260 380 280',
   papel:'Concede pedidos, mas só se o pedido for feito. Também chamado de Ave Esférica.',
   peca:'Duas esferas roxas lapidadas presas nas garras',carrega:'As duas esferas',bordao:'"Com as esferas então..."',
@@ -428,16 +433,16 @@ const D={
   cores:[['#E7B52C','pele'],['#D9A21E','moletom'],['#FFD75E','corrente'],['#2B2420','óculos']],ref:'Referência: edit dourado enviado'},
  er:{g:'mit',nome:'El Rosengo',selo:'Ep 5',fn:rosengo,vb:'-180 -460 360 480',
   papel:'Ser rosado do matagalé; épico e filosófico ao mesmo tempo.',
-  peca:'Boné laranja',carrega:'O boné (que a Ratabrumga rouba)',bordao:'"EL ROSENGO!"',
+  peca:'Boné caramelo',carrega:'O boné (que a Ratabrumga rouba)',bordao:'"EL ROSENGO!"',
   trejeito:'Ajeita o boné e mexe o focinho',repouso:'Corpo ereto, olhar para o horizonte',fala:'Teatral, com eco',
-  cores:[['#F06BC8','corpo'],['#6BD93A','calça'],['#E0782E','boné'],['#8A4A20','aba']],ref:'Referência: capa "EL ROSENGO"'},
+  cores:[['#FF81E2','corpo'],['#7FFB03','calça'],['#D5922E','boné'],['#E4A53B','aba'],['#141A34','tênis']],ref:'Personagem de Gustavo. Referência: sprite do El Rosengo (com e sem boné)'},
  co:{g:'mit',nome:'Cachorro Orelha',selo:'Ep 6',fn:orelha,vb:'-180 -240 360 260',
   papel:'Escuta tudo, até pensamento. Foi trancado numa ilha e resgatado pelos Acerolitos.',
   peca:'Orelhas gigantes que encostam no chão',carrega:'—',bordao:'"Au."',
   trejeito:'Inclina a cabeça e levanta as orelhas para escutar',repouso:'Língua de fora, rabo abanando',fala:'Só late',
   cores:[['#2A2420','pelo'],['#B0743E','caramelo'],['#E07A8A','língua'],['#1A1210','olhos']],ref:'Referência: foto do cachorro'},
- uf:{g:'mit',nome:'Uper Fléguis',selo:'Ep 7 · Relíquia',fn:uperFleguis,vb:'-180 -440 360 460',
-  papel:'Os tênis sagrados do Marcão da Calçaria. Ninguém ousa tocar nelas.',
+ uf:{g:'mit',nome:'Uper Fléguis',selo:'Ep 7 · Guardiãs',fn:uperFleguis,vb:'-180 -440 360 460',
+  papel:'Guardam os tênis sagrados do Marcão da Calçaria. Ninguém ousa tocar neles.',
   peca:'Nariz com pernas segurando o par de tênis brancos',carrega:'O par de tênis sagrados (sem logo)',bordao:'— (não fala; só funga)',
   trejeito:'Ergue os tênis brilhando, como uma bênção',repouso:'Tênis seguros na altura da cintura',fala:'Não fala',
   cores:[['#E3A98A','nariz'],['#F2F0EA','tênis'],['#3B2A20','detalhe'],['#6B3A2E','narinas']],ref:'Referência: imagem "upperflags"'},
@@ -515,6 +520,6 @@ for(const [k,d] of Object.entries(D)){
 })();
 </script>
 
-<p style="max-width:860px;margin:30px auto 40px;padding:0 18px;font:15px/1.6 system-ui,sans-serif;opacity:.8">Clubex e personagens: <a href="https://www.instagram.com/os_bacanos67/" style="color:inherit">Os Bacanos</a> · Jogue grátis o <a href="https://odavyyy.github.io/registro-1367/" style="color:inherit">Registro 1367, o jogo do Passarex</a> (<a href="https://odavyyy.github.io/registro-1367/passarex/" style="color:inherit">quem é o Passarex</a> · <a href="https://odavyyy.github.io/registro-1367/clubex/" style="color:inherit">o que é o Clubex</a>).<br><a style="color:inherit" href="https://odavyyy.github.io/registro-1367/termos/">Termos de Uso</a> · <a style="color:inherit" href="https://odavyyy.github.io/registro-1367/privacidade/">Privacidade</a> · <a style="color:inherit" href="https://odavyyy.github.io/registro-1367/avisos/">Avisos legais</a> · <a style="color:inherit" href="https://odavyyy.github.io/registro-1367/contato/">Contato e denúncias</a></p>
+<p style="max-width:860px;margin:30px auto 40px;padding:0 18px;font:15px/1.6 system-ui,sans-serif;opacity:.8">Clubex e personagens: <a href="https://www.instagram.com/os_bacanos67/" style="color:inherit">Os Bacanos</a> · El Rosengo: personagem de Gustavo · Jogue grátis o <a href="https://odavyyy.github.io/registro-1367/" style="color:inherit">Registro 1367, o jogo do Passarex</a> (<a href="https://odavyyy.github.io/registro-1367/passarex/" style="color:inherit">quem é o Passarex</a> · <a href="https://odavyyy.github.io/registro-1367/clubex/" style="color:inherit">o que é o Clubex</a>).<br><a style="color:inherit" href="https://odavyyy.github.io/registro-1367/termos/">Termos de Uso</a> · <a style="color:inherit" href="https://odavyyy.github.io/registro-1367/privacidade/">Privacidade</a> · <a style="color:inherit" href="https://odavyyy.github.io/registro-1367/avisos/">Avisos legais</a> · <a style="color:inherit" href="https://odavyyy.github.io/registro-1367/contato/">Contato e denúncias</a></p>
 </body>
 </html>
