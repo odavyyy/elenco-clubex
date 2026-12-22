@@ -83,7 +83,7 @@ svg .spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.9s 
 <header>
   <span class="kicker">@os_bacanos67 · TEMPORADA 1</span>
   <h1>O elenco dos <span>Portões do Clubex</span></h1>
-  <p class="lead">13 personagens desenhados até agora, na mesma escala em que vão aparecer nos vídeos. Todos estão em traço chapado com contorno ameixa, no estilo dos bonecos 2D do /desenho-animado.</p>
+  <p class="lead">13 personagens desenhados até agora, na mesma escala em que vão aparecer nos vídeos. Quase todos estão em traço chapado com contorno ameixa, no estilo dos bonecos 2D do /desenho-animado; o Passarex usa a arte oficial, pixelada.</p>
 </header>
 
 <div class="strip-wrap">
@@ -103,7 +103,7 @@ svg .spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.9s 
   <div class="ler">
     <p><b>A peça que identifica.</b> Mesmo pequeno na tela, cada personagem é reconhecido por uma silhueta: a cartola alta do Homem-Distinto, a mini cartola torta dos Acerolitos, o boné caramelo do Rosengo, as orelhas do Orelha que arrastam no chão, o nariz gigante das Uper Fléguis, a toga do Bicho e as duas esferas do Pássaro.</p>
     <p><b>O objeto que conta a história.</b> As Uper Fléguis andam sempre com o par de tênis sagrados nas mãos, porque ninguém ousa tocar neles. A corrente de ouro é do Douradex, a pilha de autos é do Bicho e as esferas roxas são do Pássaro. Quando o objeto aparece sozinho na cena, o público já sabe de quem se trata.</p>
-    <p><b>Cor e postura.</b> O amarelo é da família Acerolito: o Homem-Distinto se separa dos outros pelo casaco branco e pela capa vermelha. O dourado é só do Douradex, que brilha. O Passarex é o único quase todo preto e o único que nunca muda de expressão. A Ratabrumga anda baixa e tem um olho que brilha no escuro.</p>
+    <p><b>Cor e postura.</b> O amarelo é da família Acerolito: o Homem-Distinto se separa dos outros pelo casaco branco e pela capa vermelha. O dourado é só do Douradex, que brilha. O Passarex é o único castanho de penas e pixelado, e o único que nunca muda de expressão. A Ratabrumga anda baixa e tem um olho que brilha no escuro.</p>
   </div>
 
   <h2>Ainda falta desenhar</h2>
@@ -202,25 +202,12 @@ function douradex(){
   b+=G(G(h,rot([0,0,0,8,8,0],0,-300,4,'0;.3;.4;.5;.8;1')),rot([0,-2,0,2,0],0,-300,7));
   return body(b,{sh:72});
 }
+// Arte oficial do Passarex (sprite de frente, em img/). 556x920 px, sola em y = 899; o grupo de fora põe na escala do elenco.
 function passarex(){
-  const B='#1E1B24',W='#141118',SK='#C08A5E';let b='';
-  b+=L(-18,-82,-22,-12,6,'#6B6470')+L(18,-82,22,-12,6,'#6B6470');
-  b+=S('M-36,-6 L-22,-12 L-10,-4 M-22,-12 L-24,0',5,'#6B6470')+S('M8,-4 L22,-12 L36,-6 M22,-12 L24,0',5,'#6B6470');
-  b+=G(P('M-46,-180 C-140,-236 -196,-150 -180,-78 C-156,-108 -126,-100 -104,-90 C-94,-118 -72,-120 -52,-108 Z',W),rot([0,-24,5,0],-46,-160,2.6,'0;.45;.8;1'));
-  b+=G(P('M46,-180 C140,-236 196,-150 180,-78 C156,-108 126,-100 104,-90 C94,-118 72,-120 52,-108 Z',W),rot([0,24,-5,0],46,-160,2.6,'0;.45;.8;1'));
-  b+=E(0,-140,60,76,B);
-  b+=P('M-16,-212 L16,-212 L14,-196 L-14,-196 Z',B,5);
-  let h='';
-  h+=E(-44,-250,7,11,SK,5)+E(44,-250,7,11,SK,5);
-  h+=E(0,-250,44,50,SK);
-  h+=P('M-46,-258 C-48,-312 48,-312 46,-258 C34,-284 -30,-288 -46,-258 Z','#2A1E18');
-  h+=`<g><ellipse cx="-16" cy="-250" rx="14" ry="11" fill="#fff" opacity=".25"><animate attributeName="opacity" values=".1;.45;.1" dur="2s" repeatCount="indefinite"/></ellipse><ellipse cx="16" cy="-250" rx="14" ry="11" fill="#fff" opacity=".25"><animate attributeName="opacity" values=".1;.45;.1" dur="2s" repeatCount="indefinite"/></ellipse></g>`;
-  h+=E(-16,-250,10,7,'#fff',4)+E(16,-250,10,7,'#fff',4);
-  h+=blink(E(-16,-250,12,9,SK,4)+E(16,-250,12,9,SK,4),6,0.4);
-  h+=S('M-6,-238 L0,-230 L6,-238',3,'#7A4E34');
-  h+=S('M-10,-218 L10,-218',4);
-  b+=G(h,rot([0,0,18,18,24,16,18,18,0],0,-205,5,'0;.2;.38;.6;.61;.62;.64;.86;1'));
-  return body(b,{sh:62,br:3.6});
+  const I=(n,h)=>`<image href="img/passarex-${n}.webp" width="556" height="${h}"/>`;
+  let b=I('corpo',920);
+  b+=G(I('cabeca',380)+blink(I('palpebras',380),4.2,.4),rot([0,0,9,9,12,8,9,9,0],277,300,5,'0;.2;.38;.6;.61;.62;.64;.86;1'));
+  return body(`<g transform="translate(-97 -314.6) scale(.35)">${b}</g>`,{sh:62,br:3.6});
 }
 function passaroEsferas(){
   const BL='#2E5E8E',BD='#244C74',CR='#F0E4C8',BK='#E8A63A';
@@ -466,11 +453,11 @@ const D={
   peca:'Avental verde, bigode e espeto na mão',carrega:'Espeto de carne e a churrasqueira',bordao:'— (a turma é que grita "Vamos lá, Serjão!")',
   trejeito:'Gira o espeto e abana a brasa',repouso:'Mãos no avental, esperando alguém pedir',fala:'Tranquilo, de churrasqueiro',
   cores:[['#9A6440','pele'],['#5E7A3A','avental'],['#F0EEE8','camiseta'],['#8B3A22','carne']],ref:'Visual original: uma pessoa comum que faz espetinho.'},
- px:{g:'ame',nome:'Passarex',selo:'Vilão',vil:1,fn:passarex,vb:'-210 -330 420 350',
+ px:{g:'ame',nome:'Passarex',estilo:'arte oficial pixelada, de frente (img/); não redesenhar',selo:'Vilão',vil:1,fn:passarex,vb:'-210 -330 420 350',
   papel:'Canário da Aurax. Não quer a alma, quer o susto. Rosto: Luís Cremoneze.',
-  peca:'Rosto humano com olhos totalmente brancos',carrega:'—',bordao:'"Fiu-fiu."',
-  trejeito:'Inclina a cabeça devagar e dá um tranco seco, sem expressão',repouso:'Asas meio abertas, imóvel',fala:'Não fala; só o fiu-fiu',
-  cores:[['#1E1B24','corpo'],['#141118','asas'],['#C08A5E','pele'],['#FFFFFF','olhos']],ref:'Referência: foto do Cremoneze (autorizada)'},
+  peca:'Rosto humano, cabelo curto e olhos escuros sem branco',carrega:'—',bordao:'"Fiu-fiu."',
+  trejeito:'Inclina a cabeça devagar e dá um tranco seco, sem expressão',repouso:'Asas fechadas ao lado do corpo, imóvel',fala:'Não fala; só o fiu-fiu',
+  cores:[['#4A2E2B','penas'],['#AD8B6F','peito'],['#B47A59','pele'],['#2B191B','cabelo']],ref:'Referência: arte oficial do Passarex (pixelada, de frente). Rosto: foto do Cremoneze (autorizada)'},
  rb:{g:'ame',nome:'Ratabrumga',selo:'Vilã · Ep 5',vil:1,fn:ratabrumga,vb:'-150 -150 300 170',
   papel:'Rata de índole questionável; roubou o boné do El Rosengo.',
   peca:'Um olho que brilha no escuro',carrega:'O boné do Rosengo (Ep 5)',bordao:'— (a lore não dá um)',
@@ -486,7 +473,7 @@ Carrega: ${d.carrega}
 Jeito de falar: ${d.fala}; bordão ${d.bordao}
 Trejeito: ${d.trejeito}
 Pose de repouso: ${d.repouso}
-Estilo: ${ESTILO}`;}
+Estilo: ${d.estilo||ESTILO}`;}
 for(const [k,d] of Object.entries(D)){
   const el=document.createElement('article');el.className='card';
   el.innerHTML=`<div class="stage"><span class="selo ${d.vil?'vilao':''}">${d.selo}</span><svg viewBox="${d.vb}" xmlns="http://www.w3.org/2000/svg">${DEFS}${d.fn()}</svg></div>

@@ -15,7 +15,7 @@ Estilo: bonecos 2D em traço chapado com contorno ameixa.
 
 ## Tecnologia
 
-Uma página só (`index.html`), com os personagens desenhados em SVG direto no código. Publicada pelo **GitHub Pages**.
+Uma página só (`index.html`), com os personagens desenhados em SVG direto no código. O Passarex usa a arte oficial, em `img/`. Publicada pelo **GitHub Pages**.
 
 ---
 Feito por **oDavyy** · Temporada 1
